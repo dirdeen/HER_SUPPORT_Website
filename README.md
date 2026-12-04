@@ -30,4 +30,4 @@ The `assets` folder contains the images, logo and icons used throughout the webs
 
 ## Notes
 
-This project was developed for Web Design Assignment 2. The website is a front-end demonstration. Forms do not transmit or store submitted information unless a backend service is added.
+This project was developed for Web Design Assignment 2. Mentor booking and complaint submissions are stored in Supabase. Email notifications are not configured, and the contact form remains a demonstration.

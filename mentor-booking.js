@@ -7,6 +7,7 @@ const status = document.getElementById("booking-status");
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  status.style.display = "block";
   status.textContent = "Submitting your request...";
 
   const categoryName = document.getElementById("book-category").value;
@@ -35,7 +36,7 @@ form?.addEventListener("submit", async (event) => {
 
     if (error) throw error;
 
-    status.textContent = "Your booking request was received successfully.";
+    status.textContent = "Your booking request was saved. Email notifications are not configured, so the coordinator has not been emailed.";
     form.reset();
 
   } catch (error) {
