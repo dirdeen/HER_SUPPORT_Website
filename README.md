@@ -1,16 +1,16 @@
-# HER SUPPORT — Assignment 2 Website
+# HER SUPPORT Assignment 2 Website
 
 HER SUPPORT is a responsive website designed to provide girls and young women with information about mentorship, guidance, legal support and useful resources.
 
 ## Website Pages
 
-- `index.html` — Home
-- `about.html` — About HER SUPPORT
-- `services.html` — Support services
-- `gender-activity-calendar.html` — Demo gender activities calendar
-- `mentor-booking.html` — Mentor booking
-- `file-complaint.html` — File a complaint
-- `contact.html` — Contact information
+- `index.html` Home
+- `about.html` About HER SUPPORT
+- `services.html` Support services
+- `gender-activity-calendar.html` Demo gender activities calendar
+- `mentor-booking.html` Mentor booking
+- `file-complaint.html` File a complaint
+- `contact.html` Contact information
 
 ## Technologies Used
 
