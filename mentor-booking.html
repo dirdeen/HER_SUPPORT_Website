@@ -1,178 +1,540 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description"
-        content="HER SUPPORT offers mentorship, guidance and support resources for girls and young women.">
-    <title>Mentor Booking | HER SUPPORT</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentor Booking HER SUPPORT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/mentor-booking.css" />
 </head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <!-- <img
+          src="https://placehold.co/64x64/f3e8f4/4f1750?text=H"
+          alt="HER SUPPORT logo"
+          class="brand-logo"
+        /> -->
+        <span class="brand-text">
+          <strong>HER SUPPORT</strong>
+        </span>
+      </a>
 
-<body><a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-        <div class="container nav-wrap"><a class="brand" href="index.html" aria-label="HER SUPPORT home"><img
-                    src="assets/logo.svg" alt="HER SUPPORT"></a><button class="menu-toggle" aria-expanded="false"
-                aria-controls="primary-nav">Menu</button>
-            <nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a
-                    href="about.html">About</a><a href="services.html">Services</a><a href="mentor-booking.html"
-                    aria-current="page">Mentor Booking</a><a href="file-complaint.html">File Complaint</a><a
-                    href="contact.html">Contact</a></nav>
-            <div class="nav-actions"><a class="btn secondary small" href="contact.html">Contact us</a><a
-                    class="btn small" href="file-complaint.html">Get support</a></div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+                 <a href="./about.html">Home</a>
+        <a href="./about.html" class="active">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./mentor-booking.html" class="active">Mentor Looking</a>
+        <a href="./file-complain.html">Our Campaign</a>
+        <a href="./contact.html">Contact</a>
+
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="nav-contact-link">Contact Us</a>
+        <a href="#support" class="btn btn-primary btn-sm">Get Support</a>
+        <button type="button" class="icon-btn" aria-label="Profile">
+          <img
+            src="https://placehold.co/64x64/390e3a/ffffff?text=P"
+            alt="User profile"
+          />
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Booking Header & Stepper -->
+    <section class="booking-hero">
+      <div class="container">
+        <!-- <span class="eyebrow-pill">• MENTOR BOOKING</span> -->
+        <h1>Book a free session with a mentor who gets it.</h1>
+        <p class="booking-subtext">
+          Choose a mentor, pick a time that suits you, and talk at your own pace. Sessions are free, 45 minutes, and can be anonymous.
+        </p>
+
+        <ol class="stepper" aria-label="Booking Steps">
+          <li class="step-pill active">
+            <span class="step-num">1</span>
+            <span>Choose a mentor</span>
+          </li>
+          <span class="step-line" aria-hidden="true"></span>
+          <li class="step-pill">
+            <span class="step-num">2</span>
+            <span>Pick a time</span>
+          </li>
+          <span class="step-line" aria-hidden="true"></span>
+          <li class="step-pill">
+            <span class="step-num">3</span>
+            <span>Confirm</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Booking Workspace -->
+    <section class="booking-workspace">
+      <div class="container workspace-grid">
+        <!-- Left Column: Search, Filters & Mentor Cards -->
+        <div class="mentors-column">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="mentorSearch"
+              placeholder="Search by name, topic or specialty"
+              aria-label="Search by name, topic or specialty"
+            />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter mentors by specialty">
+            <button type="button" class="filter-pill active" data-filter="all">All mentors</button>
+            <button type="button" class="filter-pill" data-filter="stem">Academic &amp; STEM</button>
+            <button type="button" class="filter-pill" data-filter="career">Career &amp; Leadership</button>
+            <button type="button" class="filter-pill" data-filter="wellness">Wellness &amp; Boundaries</button>
+          </div>
+
+          <p class="results-count" id="resultsCount">3 mentors available this week</p>
+
+          <div class="mentor-list" id="mentorList">
+            <!-- Mentor 1 (Selected by default) -->
+            <article
+              class="mentor-select-card selected"
+              data-category="stem"
+              data-name="Dr. Elena Rostova"
+              data-role="STEM &amp; Academic Advice"
+              data-avatar="https://placehold.co/120x120/e5d2e7/4f1750?text=ER"
+            >
+              <img
+                src="https://placehold.co/120x120/e5d2e7/4f1750?text=ER"
+                alt="Dr. Elena Rostova"
+                class="mentor-thumb"
+              />
+              <div class="mentor-select-main">
+                <div class="mentor-select-header">
+                  <div>
+                    <div class="mentor-name-row">
+                      <h2>Dr. Elena Rostova</h2>
+                      <span class="rating-badge">4.9 ★ (84 sessions)</span>
+                    </div>
+                    <p class="mentor-specialty">STEM &amp; Academic Advice</p>
+                  </div>
+                  <div class="mentor-slot-meta">
+                    <small>Next available</small>
+                    <span>🕒 Tue 10:30</span>
+                  </div>
+                </div>
+
+                <p class="mentor-summary">
+                  Assisting young women through thesis challenges, university applications, and STEM career starts.
+                </p>
+
+                <div class="mentor-select-footer">
+                  <div class="tag-list">
+                    <span>Thesis support</span>
+                    <span>University applications</span>
+                    <span>STEM careers</span>
+                  </div>
+                  <button type="button" class="btn-select selected">✓ Selected</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mentor 2 -->
+            <article
+              class="mentor-select-card"
+              data-category="career"
+              data-name="Amina Diallo"
+              data-role="Career &amp; Leadership"
+              data-avatar="https://placehold.co/120x120/e5d2e7/4f1750?text=AD"
+            >
+              <img
+                src="https://placehold.co/120x120/e5d2e7/4f1750?text=AD"
+                alt="Amina Diallo"
+                class="mentor-thumb"
+              />
+              <div class="mentor-select-main">
+                <div class="mentor-select-header">
+                  <div>
+                    <div class="mentor-name-row">
+                      <h2>Amina Diallo</h2>
+                      <span class="rating-badge">5.0 ★ (112 sessions)</span>
+                    </div>
+                    <p class="mentor-specialty">Career &amp; Leadership</p>
+                  </div>
+                  <div class="mentor-slot-meta">
+                    <small>Next available</small>
+                    <span>🕒 Wed 14:00</span>
+                  </div>
+                </div>
+
+                <p class="mentor-summary">
+                  Executive coach focused on negotiation tactics, early career leadership, and imposter syndrome.
+                </p>
+
+                <div class="mentor-select-footer">
+                  <div class="tag-list">
+                    <span>Negotiation</span>
+                    <span>Leadership</span>
+                    <span>Imposter syndrome</span>
+                  </div>
+                  <button type="button" class="btn-select">Select mentor</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mentor 3 -->
+            <article
+              class="mentor-select-card"
+              data-category="wellness"
+              data-name="Sofia Chen-Morales"
+              data-role="Wellness &amp; Boundaries"
+              data-avatar="https://placehold.co/120x120/e5d2e7/4f1750?text=SC"
+            >
+              <img
+                src="https://placehold.co/120x120/e5d2e7/4f1750?text=SC"
+                alt="Sofia Chen-Morales"
+                class="mentor-thumb"
+              />
+              <div class="mentor-select-main">
+                <div class="mentor-select-header">
+                  <div>
+                    <div class="mentor-name-row">
+                      <h2>Sofia Chen-Morales</h2>
+                      <span class="rating-badge">4.8 ★ (96 sessions)</span>
+                    </div>
+                    <p class="mentor-specialty">Wellness &amp; Boundaries</p>
+                  </div>
+                  <div class="mentor-slot-meta">
+                    <small>Next available</small>
+                    <span>🕒 Thu 09:00</span>
+                  </div>
+                </div>
+
+                <p class="mentor-summary">
+                  Supporting emotional resilience, practical stress reduction, and boundary-setting strategies.
+                </p>
+
+                <div class="mentor-select-footer">
+                  <div class="tag-list">
+                    <span>Resilience</span>
+                    <span>Stress reduction</span>
+                    <span>Boundaries</span>
+                  </div>
+                  <button type="button" class="btn-select">Select mentor</button>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
-    </header>
-    <main id="main">
-        <section class="page-intro">
-            <div class="container">
-                <div class="eyebrow">Mentorship</div>
-                <h1>Find a mentor</h1>
-                <p>Explore example mentor profiles and choose a pathway to request a session.</p>
+
+        <!-- Right Column: Sticky Booking Summary Drawer -->
+        <aside class="booking-drawer" aria-label="Your booking summary">
+          <div class="drawer-header">
+            <h2>Your booking</h2>
+            <p>Step 2 of 3 · Pick a time</p>
+          </div>
+
+          <div class="selected-mentor-banner">
+            <img
+              src="https://placehold.co/96x96/e5d2e7/4f1750?text=ER"
+              alt="Selected mentor avatar"
+              id="drawerAvatar"
+              class="drawer-avatar"
+            />
+            <div>
+              <strong id="drawerName">Dr. Elena Rostova</strong>
+              <span id="drawerMeta">STEM &amp; Academic Advice · 45 min · Free</span>
             </div>
-        </section>
-        <section class="section" style="padding-top:12px">
-            <div class="container booking-layout">
-                <aside class="filter-panel">
-                    <h3>Filters</h3>
-                    <form id="filter-form"><label for="topic">Support area</label><select id="topic">
-                            <option>All areas</option>
-                            <option>Education</option>
-                            <option>Career guidance</option>
-                            <option>Personal development</option>
-                        </select><label for="availability">Availability</label><select id="availability">
-                            <option>Any availability</option>
-                            <option>Weekdays</option>
-                            <option>Weekends</option>
-                        </select><label for="language">Language</label><select id="language">
-                            <option>Any language</option>
-                            <option>English</option>
-                            <option>Krio</option>
-                        </select><button class="btn" type="submit" style="width:100%;margin-top:18px">Apply
-                            filters</button></form>
-                </aside>
-                <div class="mentor-list">
-                    <article class="mentor-row"><img class="avatar" src="assets/mentor.svg"
-                            alt="Mentor profile illustration">
-                        <div>
-                            <h3>Mentor Profile 01</h3>
-                            <p>Mentorship · Availability by request · Education and personal development</p>
-                        </div>
-                        <div class="mentor-actions"><a class="btn secondary" href="contact.html">View profile</a><a
-                                class="btn" href="#booking-form">Request session</a></div>
-                    </article>
-                    <article class="mentor-row"><img class="avatar" src="assets/mentor.svg"
-                            alt="Mentor profile illustration">
-                        <div>
-                            <h3>Mentor Profile 02</h3>
-                            <p>Mentorship · Availability by request · Career guidance</p>
-                        </div>
-                        <div class="mentor-actions"><a class="btn secondary" href="contact.html">View profile</a><a
-                                class="btn" href="#booking-form">Request session</a></div>
-                    </article>
-                    <article class="mentor-row"><img class="avatar" src="assets/mentor.svg"
-                            alt="Mentor profile illustration">
-                        <div>
-                            <h3>Mentor Profile 03</h3>
-                            <p>Mentorship · Availability by request · Confidence and skills</p>
-                        </div>
-                        <div class="mentor-actions"><a class="btn secondary" href="contact.html">View profile</a><a
-                                class="btn" href="#booking-form">Request session</a></div>
-                    </article>
-                    <section class="form-panel" id="booking-form">
-                        <h2>Request a session</h2>
-                        <p>Submit a session request with a preferred contact method and time. Requests are saved to the HER SUPPORT database; email notifications are not configured.</p>
+          </div>
 
-                        <form id="mentor-booking-form">
-                            <div class="form-grid">
-                                <div>
-                                    <label for="book-name">Your name</label>
-                                    <input class="form-control" id="book-name" required>
-                                </div>
-
-                                <div>
-                                    <label for="book-category">Type of mentor</label>
-                                    <select class="form-control" id="book-category" required>
-                                        <option value="">Choose a category</option>
-                                        <option>Education and career guidance</option>
-                                        <option>Personal development</option>
-                                        <option>Gender and safeguarding support</option>
-                                        <option>Healthcare information</option>
-                                        <option>Menstrual health and hygiene</option>
-                                        <option>Sexual and reproductive health education</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label for="book-method">Contact method</label>
-                                    <select class="form-control" id="book-method" required>
-                                        <option value="">Choose contact method</option>
-                                        <option value="email">Email</option>
-                                        <option value="phone">Phone</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label for="book-contact">Email address or phone number</label>
-                                    <input class="form-control" id="book-contact" required>
-                                </div>
-
-                                <div>
-                                    <label for="book-date">Preferred date</label>
-                                    <input class="form-control" type="date" id="book-date">
-                                </div>
-
-                                <div>
-                                    <label for="book-time">Preferred time</label>
-                                    <select class="form-control" id="book-time">
-                                        <option>Weekday</option>
-                                        <option>Weekend</option>
-                                        <option>Flexible</option>
-                                    </select>
-                                </div>
-
-                                <div class="full">
-                                    <label for="book-note">What guidance are you looking for?</label>
-                                    <textarea class="form-control" id="book-note"></textarea>
-                                </div>
-
-                                <div class="full">
-                                    <label>
-                                        <input type="checkbox" id="book-consent" required>
-                                        I agree to be contacted about this booking request.
-                                    </label>
-                                </div>
-                            </div>
-
-                            <button class="btn" type="submit">Submit request</button>
-                            <p id="booking-status" class="form-status" role="status"></p>
-                        </form>
-                    </section>
-                </div>
+          <div class="drawer-block">
+            <label class="drawer-label">📅 Choose a day</label>
+            <div class="day-grid" role="group" aria-label="Choose a day">
+              <button type="button" class="day-btn" data-day="Mon 14">
+                <span>Mon</span>
+                <strong>14</strong>
+              </button>
+              <button type="button" class="day-btn active" data-day="Tue 15">
+                <span>Tue</span>
+                <strong>15</strong>
+              </button>
+              <button type="button" class="day-btn" data-day="Wed 16">
+                <span>Wed</span>
+                <strong>16</strong>
+              </button>
+              <button type="button" class="day-btn" data-day="Thu 17">
+                <span>Thu</span>
+                <strong>17</strong>
+              </button>
+              <button type="button" class="day-btn" data-day="Fri 18">
+                <span>Fri</span>
+                <strong>18</strong>
+              </button>
             </div>
-        </section>
-    </main>
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div><a class="brand" href="index.html" aria-label="HER SUPPORT home"><img src="assets/logo.svg"
-                            alt="HER SUPPORT"></a>
-                    <p>A welcoming starting point for girls and young women seeking guidance, mentorship and
-                        information.</p>
-                </div>
-                <div><strong>Explore</strong>
-                    <div class="footer-links"><a href="about.html">About HER SUPPORT</a><a href="services.html">Our
-                            services</a><a href="mentor-booking.html">Mentor booking</a></div>
-                </div>
-                <div><strong>Support</strong>
-                    <div class="footer-links"><a href="file-complaint.html">File a complaint</a><a
-                            href="contact.html">Contact us</a></div>
-                </div>
+          </div>
+
+          <div class="drawer-block">
+            <label class="drawer-label">🕒 Choose a time</label>
+            <div class="time-grid" role="group" aria-label="Choose a time slot">
+              <button type="button" class="time-btn" data-time="09:00">09:00</button>
+              <button type="button" class="time-btn active" data-time="10:30">10:30</button>
+              <button type="button" class="time-btn" data-time="12:00">12:00</button>
+              <button type="button" class="time-btn disabled" disabled aria-disabled="true">14:00</button>
+              <button type="button" class="time-btn" data-time="15:30">15:30</button>
+              <button type="button" class="time-btn" data-time="17:00">17:00</button>
             </div>
-            <div class="copyright"><span>© <span data-year></span> HER SUPPORT</span><span>Student website prototype · Email notifications are not configured</span></div>
+            <p class="timezone-note">Times shown in your local time (GMT).</p>
+          </div>
+
+          <div class="drawer-block">
+            <label for="topicSelect" class="drawer-label">What would you like to talk about?</label>
+            <select id="topicSelect" class="topic-select">
+              <option value="">Select a topic (optional)</option>
+              <option value="academic">Academic &amp; thesis planning</option>
+              <option value="applications">University or program applications</option>
+              <option value="career">Career path &amp; leadership</option>
+              <option value="boundaries">Boundaries &amp; stress support</option>
+            </select>
+          </div>
+
+          <div class="anon-toggle-box">
+            <div class="anon-text">
+              <strong>Book anonymously</strong>
+              <span>Your mentor sees a pseudo-profile only.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="anonSwitch" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full confirm-btn" id="confirmBookingBtn">
+            Confirm free session →
+          </button>
+
+          <p class="drawer-footer-note" id="bookingFeedback">
+            🔒 End-to-end encrypted · Reschedule anytime
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- What To Expect Section -->
+    <section class="section-expect">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">WHAT TO EXPECT</span>
+          <h2>After you book.</h2>
         </div>
-    </footer>
-    <script type="module" src="mentor-booking.js"></script>
-<script defer src="site.js"></script></body>
 
+        <div class="expect-grid">
+          <article class="expect-card">
+            <div class="expect-icon" aria-hidden="true">✓</div>
+            <h3>A confirmation, right away</h3>
+            <p>You will get a private confirmation with your time and a secure link to join.</p>
+          </article>
+
+          <article class="expect-card">
+            <div class="expect-icon" aria-hidden="true">🕒</div>
+            <h3>A gentle reminder</h3>
+            <p>We remind you before your session. Need to move it? Reschedule in one tap.</p>
+          </article>
+
+          <article class="expect-card">
+            <div class="expect-icon" aria-hidden="true">🔒</div>
+            <h3>A safe, judgment-free space</h3>
+            <p>Your mentor is trauma-informed and vetted. You lead the conversation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img
+              src="https://placehold.co/64x64/f3e8f4/4f1750?text=H"
+              alt="HER SUPPORT logo"
+              class="brand-logo"
+            />
+            <span class="brand-text">
+              <strong>HER SUPPORT</strong>
+            </span>
+          </a>
+          <p class="footer-tagline">A safer, stronger future for every girl.</p>
+          <p class="footer-desc">
+            Dedicated, dignified sanctuary and proactive guidance for life navigation, safety, and legal clarity.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="mentor-booking.html">Mentors</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support &amp; Safety</h4>
+          <div class="crisis-box">
+            <small>Crisis Line (24/7)</small>
+            <strong>Text SUPPORT to 741741</strong>
+          </div>
+          <ul>
+            <li><a href="#complaint">File Complaint</a></li>
+            <li><a href="#privacy">Privacy Charter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:support@hersupport.org.uk">support@hersupport.org.uk</a></li>
+            <li>Advisory: Mon – Fri, 09:00 – 18:00</li>
+            <li class="footer-note">Immediate response guaranteed through secure crisis channels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Demo project for educational presentation. Strict confidentiality and safe navigation policies apply.</span>
+        <span>Copyright © 2026 HER SUPPORT. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggleBtn?.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks?.classList.toggle('open');
+    });
+
+    // Mentor selection
+    const mentorCards = document.querySelectorAll('.mentor-select-card');
+    const drawerName = document.getElementById('drawerName');
+    const drawerMeta = document.getElementById('drawerMeta');
+    const drawerAvatar = document.getElementById('drawerAvatar');
+
+    let selectedDay = 'Tue 15';
+    let selectedTime = '10:30';
+
+    mentorCards.forEach((card) => {
+      const btn = card.querySelector('.btn-select');
+      const selectHandler = () => {
+        mentorCards.forEach((c) => {
+          c.classList.remove('selected');
+          const b = c.querySelector('.btn-select');
+          if (b) {
+            b.classList.remove('selected');
+            b.textContent = 'Select mentor';
+          }
+        });
+        card.classList.add('selected');
+        if (btn) {
+          btn.classList.add('selected');
+          btn.textContent = '✓ Selected';
+        }
+        if (drawerName) drawerName.textContent = card.dataset.name || '';
+        if (drawerMeta) drawerMeta.textContent = `${card.dataset.role || ''} · 45 min · Free`;
+        if (drawerAvatar && card.dataset.avatar) {
+          drawerAvatar.src = card.dataset.avatar;
+          drawerAvatar.alt = `${card.dataset.name || 'Mentor'} avatar`;
+        }
+      };
+
+      btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectHandler();
+      });
+      card.addEventListener('click', selectHandler);
+    });
+
+    // Filter pills & search
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const searchInput = document.getElementById('mentorSearch');
+    const resultsCount = document.getElementById('resultsCount');
+    let activeCategory = 'all';
+
+    function updateMentorVisibility() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      mentorCards.forEach((card) => {
+        const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'mentor' : 'mentors'} available this week`;
+      }
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        filterPills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = pill.dataset.filter || 'all';
+        updateMentorVisibility();
+      });
+    });
+
+    searchInput?.addEventListener('input', updateMentorVisibility);
+
+    // Day & time selection
+    const dayBtns = document.querySelectorAll('.day-btn');
+    dayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dayBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDay = btn.dataset.day || '';
+      });
+    });
+
+    const timeBtns = document.querySelectorAll('.time-btn:not(:disabled)');
+    timeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        timeBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTime = btn.dataset.time || '';
+      });
+    });
+
+    // Confirm button feedback
+    const confirmBtn = document.getElementById('confirmBookingBtn');
+    const feedbackEl = document.getElementById('bookingFeedback');
+    const anonSwitch = document.getElementById('anonSwitch');
+
+    confirmBtn?.addEventListener('click', () => {
+      const mentor = drawerName?.textContent || 'your mentor';
+      const anonText = anonSwitch?.checked ? 'anonymously' : 'with your profile';
+      if (feedbackEl) {
+        feedbackEl.textContent = `✓ Reserved ${selectedDay} at ${selectedTime} with ${mentor} (${anonText}).`;
+      }
+    });
+  </script>
+</body>
 </html>

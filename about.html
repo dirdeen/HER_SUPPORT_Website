@@ -1,128 +1,397 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="HER SUPPORT offers mentorship, guidance and support resources for girls and young women."
-    />
-    <title>About | HER SUPPORT</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body class="services-page">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href="index.html" aria-label="HER SUPPORT home"
-          ><img src="assets/logo.svg" alt="HER SUPPORT" /></a
-        ><button
-          class="menu-toggle"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-        >
-          Menu
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us HER SUPPORT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/about.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <!-- <img
+          src="https://placehold.co/64x64/f3e8f4/4f1750?text=H"
+          alt="HER SUPPORT logo"
+          class="brand-logo"
+        /> -->
+        <!-- <span class="brand-text"> -->
+          <strong>HER SUPPORT</strong>
+          <!-- <small>SANCTUARY &amp; GUIDANCE</small> -->
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="./about.html">Home</a>
+        <a href="./about.html" class="active">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./mentor-booking.html">Mentor Looking</a>
+        <a href="./file-complain.html">Our Campaign</a>
+        <a href="./contact.html">Contact</a>
+
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="nav-contact-link">Contact Us</a>
+        <a href="#support" class="btn btn-primary btn-sm">Get Support</a>
+        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <span aria-hidden="true">☾</span>
         </button>
-        <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a
-          ><a href="about.html" aria-current="page">About</a
-          ><a href="services.html">Services</a
-          ><a href="mentor-booking.html">Mentor Booking</a
-          ><a href="file-complaint.html">File Complaint</a
-          ><a href="contact.html">Contact</a>
-        </nav>
-        <div class="nav-actions">
-          <a class="btn secondary small" href="contact.html">Contact us</a
-          ><a class="btn small" href="file-complaint.html">Get support</a>
-        </div>
+        <button type="button" class="icon-btn" aria-label="Profile">
+          <img
+            src="https://placehold.co/64x64/390e3a/ffffff?text=P"
+            alt="User profile"
+          />
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </header>
-    <main id="main">
-      <section class="page-intro">
-        <div class="container">
-          <div class="eyebrow">About HER SUPPORT</div>
-          <h1>A trusted space built around girls.</h1>
-        </div>
-      </section>
-      <section class="section" style="padding-top: 8px">
-        <div class="container">
-         <img class="content-image" src="assets/about-organization.png" alt="Young women connecting through learning and mentorship" />  
-          <div style="max-width: 850px; margin: 28px auto 0">
-            <div class="eyebrow">Who we are</div>
-            <h2>Guidance, respect and opportunity</h2>
-            <p>
-              HER SUPPORT is a proposed support platform designed to help girls
-              and young women find information, explore mentorship and
-              understand where to begin when they need guidance. The website
-              brings key pathways together in one clear and welcoming place.
-            </p>
-            <p>
-              The project focuses on making information easier to navigate,
-              presenting choices in plain language and encouraging visitors to
-              seek appropriate help from trusted people and services.
-            </p>
-            <div class="values">
-              <article class="value">
-                <div class="card-icon">
-                  <img src="assets/legal.svg" alt="" aria-hidden="true" />
-                </div>
-                <h3>Safety</h3>
-                <p>Support should feel respectful, careful and considerate.</p>
-              </article>
-              <article class="value">
-                <div class="card-icon">
-                  <img src="assets/mentor.svg" alt="" aria-hidden="true" />
-                </div>
-                <h3>Empowerment</h3>
-                <p>Clear information can help girls make informed choices.</p>
-              </article>
-              <article class="value">
-                <div class="card-icon">
-                  <img src="assets/community.svg" alt="" aria-hidden="true" />
-                </div>
-                <h3>Community</h3>
-                <p>Build pathways towards trusted people and support.</p>
-              </article>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered About Hero -->
+    <section class="about-hero">
+      <div class="container about-hero-inner">
+        <!-- <span class="eyebrow-pill">• WHO WE ARE</span> -->
+        <h1>Empowering girls through guidance, safety, and community.</h1>
+        <p class="about-hero-subtext">
+          HER SUPPORT is a digital sanctuary connecting young women with trusted mentors, legal clarity, and emotional guidance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Story Split Grid -->
+    <section class="section-story">
+      <div class="container story-grid">
+        <div class="story-media-card">
+          <img
+            src="https://placehold.co/720x640/e5d2e7/4f1750?text=Group+Mentorship+Session+Photo"
+            alt="Group mentorship session"
+            class="story-photo"
+          />
+          <!-- <div class="story-floating-pill">
+            <span class="pill-icon" aria-hidden="true">♡</span>
+            <div>
+              <small>SANCTUARY PACT</small>
+              <strong>Zero Cost. Zero Stigma.</strong>
             </div>
           </div>
+          -->
         </div>
-      </section>
-    </main>
-    <footer class="footer">
+
+        <article class="story-content-card">
+          <!-- <span class="story-tag">📖 Our Story</span> -->
+          <h2>Replacing clinical bureaucracy with warm, accessible sisterhood.</h2>
+          <p>
+            Founded to ensure no young woman navigates critical life decisions alone. We create deliberate, unhurried spaces where curiosity, healing, and ambition are treated with absolute dignity.
+          </p>
+
+          <div class="story-stats-bar">
+            <div class="story-stat">
+              <strong>1,800+</strong>
+              <span>Mentorship Sessions</span>
+            </div>
+            <div class="story-stat">
+              <strong>98%</strong>
+              <span>Safe &amp; Confident</span>
+            </div>
+            <div class="story-stat">
+              <strong>100%</strong>
+              <span>Free &amp; Confidential</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Two-Column Cards -->
+    <section class="section-mission">
+      <div class="container mission-grid">
+        <article class="mv-card mv-card-light">
+          <div class="mv-icon" aria-hidden="true">⚑</div>
+          <!-- <span class="mv-eyebrow">OUR MISSION</span> -->
+          <h3>Every Girl Empowered</h3>
+          <p>
+            Delivering accessible guidance, practical tools, and life-changing female mentorship to navigate academic, personal, and legal crossroads.
+          </p>
+          <a href="#pillars" class="mv-link">Learn about our methods →</a>
+        </article>
+
+        <article class="mv-card mv-card-dark">
+          <div class="mv-icon" aria-hidden="true">◉</div>
+          <!-- <span class="mv-eyebrow">OUR VISION</span> -->
+          <h3>A Future of Dignity</h3>
+          <p>
+            A world where every young woman has safe spaces to speak, grow, and thrive without fear, equipped with the agency to author her own tomorrow.
+          </p>
+          <a href="#advocates" class="mv-link">Our 2026 Roadmap →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Guiding Principles (5 Pillars) -->
+    <section id="pillars" class="section-pillars">
       <div class="container">
-        <div class="footer-grid">
+        <div class="section-header-row">
           <div>
-            <a class="brand" href="index.html" aria-label="HER SUPPORT home"
-              ><img src="assets/logo.svg" alt="HER SUPPORT"
-            /></a>
-            <p>
-              A welcoming starting point for girls and young women seeking
-              guidance, mentorship and information.
-            </p>
+            <span class="section-eyebrow">GUIDING PRINCIPLES</span>
+            <h2>The pillars of our sanctuary.</h2>
           </div>
-          <div>
-            <strong>Explore</strong>
-            <div class="footer-links">
-              <a href="about.html">About HER SUPPORT</a
-              ><a href="services.html">Our services</a
-              ><a href="mentor-booking.html">Mentor booking</a>
-            </div>
-          </div>
-          <div>
-            <strong>Support</strong>
-            <div class="footer-links">
-              <a href="file-complaint.html">File a complaint</a
-              ><a href="contact.html">Contact us</a>
-            </div>
-          </div>
+          <!-- <p class="section-side-note">
+            Rooted in psychological safety, transparency, and non-judgmental guidance.
+          </p> -->
         </div>
-        <div class="copyright">
-          <span>© <span data-year></span> HER SUPPORT</span
-          ><span
-            >Student website prototype · Forms are demonstrations only</span
-          >
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">↗</div>
+            <h3>Empowerment</h3>
+            <p>Fostering autonomy and self-belief in every critical decision.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">♡</div>
+            <h3>Respect</h3>
+            <p>Honoring lived experiences without preconception or judgment.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">⛨</div>
+            <h3>Safety</h3>
+            <p>End-to-end privacy and rigorously protected personal spaces.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">❖</div>
+            <h3>Inclusion</h3>
+            <p>Welcoming every background, identity, and personal story.</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🔒</div>
+            <h3>Trust</h3>
+            <p>Strict confidentiality safeguarding every conversation.</p>
+          </article>
         </div>
       </div>
-    </footer>
-  <script defer src="site.js"></script></body>
+    </section>
+
+    <!-- Leadership & Council (4 Advocate Cards) -->
+    <section id="advocates" class="section-advocates">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <!-- <span class="section-eyebrow">LEADERSHIP &amp; COUNCIL</span> -->
+            <h2>Guided by experienced advocates.</h2>
+          </div>
+          <!-- <span class="accredited-badge">Accredited practitioners ✓</span> -->
+        </div>
+
+        <div class="advocates-grid">
+          <article class="advocate-card">
+            <div class="advocate-photo">
+              <img
+                src="https://placehold.co/400x440/e5d2e7/4f1750?text=Dr.+Elena+Rostova"
+                alt="Dr. Elena Rostova portrait"
+              />
+              <!-- <span class="role-badge">Lead Clinical</span> -->
+            </div>
+            <div class="advocate-body">
+              <h3>Dr. Elena Rostova</h3>
+              <p class="advocate-title">Youth Counselor</p>
+              <div class="advocate-bio-box">
+                14+ years adolescent trauma &amp; emotional regulation.
+              </div>
+            </div>
+          </article>
+
+          <article class="advocate-card">
+            <div class="advocate-photo">
+              <img
+                src="https://placehold.co/400x440/e5d2e7/4f1750?text=Maya+Lin"
+                alt="Maya Lin portrait"
+              />
+              <!-- <span class="role-badge">Mentorship Chair</span> -->
+            </div>
+            <div class="advocate-body">
+              <h3>Maya Lin</h3>
+              <p class="advocate-title">STEM Advocate</p>
+              <div class="advocate-bio-box">
+                Founder of peer pathways for underrepresented young coders.
+              </div>
+            </div>
+          </article>
+
+          <article class="advocate-card">
+            <div class="advocate-photo">
+              <img
+                src="https://placehold.co/400x440/e5d2e7/4f1750?text=Sarah+Jenkins"
+                alt="Sarah Jenkins portrait"
+              />
+              <!-- <span class="role-badge">Legal Guardian</span> -->
+            </div>
+            <div class="advocate-body">
+              <h3>Sarah Jenkins</h3>
+              <p class="advocate-title">Rights &amp; Compliance</p>
+              <div class="advocate-bio-box">
+                Barrister focusing on youth rights and privacy safeguards.
+              </div>
+            </div>
+          </article>
+
+          <article class="advocate-card">
+            <div class="advocate-photo">
+              <img
+                src="https://placehold.co/400x440/e5d2e7/4f1750?text=Amara+Obi"
+                alt="Amara Obi portrait"
+              />
+              <!-- <span class="role-badge">Outreach Lead</span> -->
+            </div>
+            <div class="advocate-body">
+              <h3>Amara Obi</h3>
+              <p class="advocate-title">Community Outreach</p>
+              <div class="advocate-bio-box">
+                Specialist in grassroots student safety networks across the UK.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-contact">
+      <div class="container contact-card">
+        <div class="contact-copy">
+          <span class="section-eyebrow">GET IN TOUCH</span>
+          <h2>We are here to listen.</h2>
+          <p>Ask a question, share feedback, or tell us how we can help.</p>
+        </div>
+        <form class="about-contact-form" action="https://formspree.io/f/mzerabpz" method="POST">
+          <label for="contact-email">Your email:</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" required />
+          <label for="contact-message">Your message:</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+          <button type="submit" class="btn btn-primary">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section id="support" class="section-cta">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-text">
+            <!-- <span class="cta-pill">Immediate, discreet access</span> -->
+            <h2>Join our supportive sisterhood.</h2>
+            <p>
+              Whether you need urgent confidential advice or long-term career mentorship, someone who understands is standing by.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="index.html#mentors" class="btn btn-white">🔍 Find a Mentor</a>
+            <a href="#contact" class="btn btn-purple-outline">✉ Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <img
+              src="https://placehold.co/64x64/f3e8f4/4f1750?text=H"
+              alt="HER SUPPORT logo"
+              class="brand-logo"
+            />
+            <!-- <span class="brand-text"> -->
+              <strong>HER SUPPORT</strong>
+            </span>
+          </a>
+          <p class="footer-tagline">A safer, stronger future for every girl.</p>
+          <p class="footer-desc">
+            Dedicated, dignified sisterhood and proactive guidance for life navigation, safety, and legal clarity.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="index.html#mentors">Mentors</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Support &amp; Safety</h4>
+          <div class="crisis-box">
+            <small>Crisis Line (24/7)</small>
+            <strong>Text SUPPORT to 741741</strong>
+          </div>
+          <ul>
+            <li><a href="#complaint">File Complaint</a></li>
+            <li><a href="#privacy">Privacy Charter</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:support@hersupport.org.uk">support@hersupport.org.uk</a></li>
+            <li>Advisory: Mon – Fri, 09:00 – 18:00</li>
+            <li class="footer-note">Immediate response guaranteed through secure crisis channels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Demo project for educational presentation. Strict confidentiality and safe navigation policies apply.</span>
+        <span>Copyright © 2026 HER SUPPORT. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const themeToggle = document.querySelector('.theme-toggle');
+    const savedTheme = localStorage.getItem('about-theme');
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      document.body.dataset.theme = isDark ? 'dark' : 'light';
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      themeToggle.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+      themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
+    }
+
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      localStorage.setItem('about-theme', nextTheme);
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      navLinks?.classList.toggle('open');
+    });
+  </script>
+</body>
 </html>

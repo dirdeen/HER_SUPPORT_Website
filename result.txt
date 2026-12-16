@@ -1,0 +1,20 @@
+[38;5;4m[1m assets[0m   index.html   LICENSE  [38;5;4m[1m pages[0m   README.md   result.txt  [38;5;4m[1m scripts[0m  [38;5;4m[1m styles[0m
+
+.\assets:
+[38;5;4m[1m icons[0m  [38;5;4m[1m images[0m
+
+.\assets\icons:
+ community.svg   hero-portrait.svg   legal.svg   mentor.svg      twitter.svg
+ facebook.svg    instagram.svg       logo.svg    resources.svg   whatsapp.svg
+
+.\assets\images:
+ about-organization.png   her.png
+
+.\pages:
+ about.html   contact.html   file-complain.html   mentor-booking.html   services.html
+
+.\scripts:
+ toggle.js
+
+.\styles:
+ about.css   contact.css   file-complaint.css   index.css   mentor-booking.css   services.css
