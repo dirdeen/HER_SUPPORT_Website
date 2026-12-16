@@ -68,7 +68,9 @@
     <section class="contact-workspace">
       <div class="container workspace-grid">
         <!-- Left Column: Send Us A Message Form Card -->
-        <form class="contact-form-card" id="contactForm">
+        <form class="contact-form-card" id="contactForm" action="https://formspree.io/f/mzerabpz" method="POST">
+          <input type="hidden" name="_subject" value="New message from HER SUPPORT contact form" />
+          <input type="hidden" id="replyPreference" name="reply_preference" value="Secure message" />
           <div class="form-card-header">
             <h2>Send us a message</h2>
             <p>We reply within 24 hours, Monday to Friday.</p>
@@ -80,17 +82,20 @@
               <input
                 type="text"
                 id="senderName"
+                name="name"
                 class="form-control"
                 placeholder="How should we address you?"
               />
             </div>
 
             <div class="form-group">
-              <label for="senderEmail" class="form-label">Email (optional)</label>
+              <label for="senderEmail" class="form-label">Your email (optional)</label>
               <input
                 type="email"
                 id="senderEmail"
+                name="email"
                 class="form-control"
+                autocomplete="email"
                 placeholder="Only if you want a reply by email"
               />
             </div>
@@ -98,7 +103,7 @@
 
           <div class="form-group">
             <label for="topicSelect" class="form-label">What is this about?</label>
-            <select id="topicSelect" class="form-control">
+            <select id="topicSelect" name="topic" class="form-control">
               <option value="">Select a topic</option>
               <option value="mentorship">Mentorship question</option>
               <option value="rights">Rights &amp; confidential support</option>
@@ -112,6 +117,7 @@
             <label for="messageBody" class="form-label">Your message</label>
             <textarea
               id="messageBody"
+              name="message"
               class="form-control form-textarea"
               rows="5"
               placeholder="Write in your own words..."
@@ -131,18 +137,16 @@
           <div class="anon-banner">
             <div>
               <strong>Send anonymously</strong>
-              <p>Hide your name and email you will receive a private reference code instead.</p>
+              <p>Your name and email will not be included with your message.</p>
             </div>
             <label class="switch">
-              <input type="checkbox" id="anonContactSwitch" />
+              <input type="checkbox" id="anonContactSwitch" name="anonymous" value="yes" />
               <!-- <span class="slider"></span> -->
             </label>
           </div>
 
           <div class="form-footer-row">
-            <!-- <span class="encryption-note" id="contactFeedback"> -->
-              🔒 Encrypted &amp; confidential
-            </span>
+            <span class="encryption-note">Your message will be sent securely through Formspree.</span>
             <button type="submit" class="btn btn-primary">Send message →</button>
           </div>
         </form>
@@ -157,7 +161,7 @@
                 <!-- <span class="direct-icon" aria-hidden="true">✉</span> -->
                 <div>
                   <small>Email</small>
-                  <a href="mailto:support@hersupport.org.uk">support@hersupport.org.uk</a>
+                  <a href="mailto:dumbuya366@gmail.com">dumbuya366@gmail.com</a>
                 </div>
               </li>
 
@@ -283,7 +287,7 @@
         <div>
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:support@hersupport.org.uk">support@hersupport.org.uk</a></li>
+            <li><a href="mailto:dumbuya366@gmail.com">dumbuya366@gmail.com</a></li>
             <li>Advisory: Mon – Fri, 09:00 – 18:00</li>
             <li class="footer-note">Immediate response guaranteed through secure crisis channels.</li>
           </ul>

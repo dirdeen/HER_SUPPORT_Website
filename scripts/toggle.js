@@ -9,7 +9,7 @@ toggleBtn?.addEventListener('click', () => {
 
 // Reply preference pills
 const replyPills = document.querySelectorAll('.reply-pill');
-let selectedReply = 'Secure message';
+const replyPreferenceInput = document.getElementById('replyPreference');
 replyPills.forEach((pill) => {
     pill.addEventListener('click', () => {
     replyPills.forEach((p) => {
@@ -17,7 +17,8 @@ replyPills.forEach((pill) => {
         p.textContent = p.dataset.reply || '';
     });
     pill.classList.add('active');
-    selectedReply = pill.dataset.reply || '';
+    const selectedReply = pill.dataset.reply || '';
+    if (replyPreferenceInput) replyPreferenceInput.value = selectedReply;
     pill.textContent = `✓ ${selectedReply}`;
     });
 });
@@ -31,18 +32,4 @@ anonSwitch?.addEventListener('change', () => {
     const isAnon = anonSwitch.checked;
     if (nameInput) nameInput.disabled = isAnon;
     if (emailInput) emailInput.disabled = isAnon;
-});
-
-// Submit confirmation feedback
-const contactForm = document.getElementById('contactForm');
-const feedback = document.getElementById('contactFeedback');
-
-contactForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (feedback) {
-    feedback.textContent = `✓ Message sent (${selectedReply}). We will reply within 24 hours.`;
-    }
-    contactForm.reset();
-    if (nameInput) nameInput.disabled = false;
-    if (emailInput) emailInput.disabled = false;
 });
