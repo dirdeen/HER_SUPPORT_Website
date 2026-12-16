@@ -14,11 +14,11 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <!-- <img
-          src="https://placehold.co/64x64/f3e8f4/4f1750?text=H"
-          alt="HER SUPPORT logo"
+        <img
+          src="./assets/icons/her-support-logo.png"
+          alt=""
           class="brand-logo"
-        /> -->
+        />
         <span class="brand-text">
           <strong>HER SUPPORT</strong>
         </span>
@@ -69,7 +69,7 @@
         <!-- <span class="eyebrow-pill">• CONFIDENTIAL REPORTING</span> -->
         <h1>Tell us what happened, at your own pace.</h1>
         <p class="complaint-subtext">
-          Share as much or as little as you like. Nothing is sent anywhere without your say, and you can stop and come back whenever you need.
+          Share the details you are comfortable providing. You can submit anonymously or include an email address if you would like a reply.
         </p>
 
         <!-- <div class="hero-badges">
@@ -84,9 +84,17 @@
     <section class="complaint-workspace">
       <div class="container workspace-grid">
         <!-- Left Column: Multi-Step Form Card -->
-        <form class="complaint-form-card" id="complaintForm">
+        <form
+          class="complaint-form-card"
+          id="complaintForm"
+          action="https://formspree.io/f/mzerabpz"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <input type="hidden" name="_subject" value="New HER SUPPORT complaint report" />
+          <input type="hidden" id="concernType" name="concern_type" value="Harassment" />
           <div class="form-step-header">
-            <span>Step 2 of 3 · What happened</span>
+            <span>Complaint report</span>
             <!-- <span class="step-saved-badge" id="draftStatus">Draft auto-ready</span> -->
           </div>
           <div class="progress-track" aria-hidden="true">
@@ -97,12 +105,24 @@
           <div class="anon-banner">
             <div>
               <strong>Submit anonymously</strong>
-              <p>Your name and contact details stay hidden unless you choose to share them.</p>
+              <p>Your email address is only included if you choose to share it.</p>
             </div>
             <label class="switch">
-              <input type="checkbox" id="anonReportSwitch" checked />
+              <input type="checkbox" id="anonReportSwitch" name="anonymous" value="yes" checked />
               <!-- <span class="slider"></span> -->
             </label>
+          </div>
+
+          <div class="form-group" id="reportEmailGroup" hidden>
+            <label for="reportEmail" class="form-label">Email for follow-up (optional)</label>
+            <input
+              type="email"
+              id="reportEmail"
+              name="email"
+              class="form-control"
+              autocomplete="email"
+              disabled
+            />
           </div>
 
           <!-- Concern Type Pills -->
@@ -121,7 +141,7 @@
           <div class="two-col-inputs">
             <div class="form-group">
               <label for="locationSelect" class="form-label">Where did it happen?</label>
-              <select id="locationSelect" class="form-control">
+              <select id="locationSelect" name="location" class="form-control" required>
                 <option value="">Select a location</option>
                 <option value="school-university">School or university</option>
                 <option value="workplace">Workplace or internship</option>
@@ -133,7 +153,7 @@
 
             <div class="form-group">
               <label for="dateInput" class="form-label">When did it happen?</label>
-              <input type="date" id="dateInput" class="form-control" />
+              <input type="date" id="dateInput" name="incident_date" class="form-control" />
             </div>
           </div>
 
@@ -142,9 +162,11 @@
             <label for="descriptionInput" class="form-label">Describe what happened</label>
             <textarea
               id="descriptionInput"
+              name="description"
               class="form-control form-textarea"
               rows="5"
               placeholder="Write in your own words..."
+              required
             ></textarea>
           </div>
 
@@ -155,7 +177,7 @@
               <!-- <span class="dropzone-icon" aria-hidden="true">↑</span> -->
               <!-- <strong>Drop files here or <span class="browse-link">browse</span></strong> -->
               <small id="fileListLabel">Screenshots, photos, or notes up to 10 MB each</small>
-              <input type="file" id="evidenceInput" multiple hidden />
+              <input type="file" id="evidenceInput" name="evidence[]" accept="image/*,.pdf,.txt" multiple hidden />
             </label>
           </div>
 
@@ -164,7 +186,7 @@
             <!-- <span class="form-label">How would you like us to respond?</span> -->
             <div class="radio-card-list">
               <label class="radio-card">
-                <input type="radio" name="responseMode" value="guidance" />
+                <input type="radio" name="response_preference" value="guidance only" />
                 <!-- <span class="radio-content"> -->
                   <strong>Guidance only</strong>
                   <small>Share clear rights information and options without follow-up messages.</small>
@@ -172,18 +194,18 @@
               </label>
 
               <label class="radio-card active">
-                <input type="radio" name="responseMode" value="followup" checked />
+                <input type="radio" name="response_preference" value="confidential follow-up" checked />
                 <!-- <span class="radio-content"> -->
                   <strong>Confidential follow-up</strong>
-                  <small>An advocate checks in privately within 24 hours to support your next steps.</small>
+                  <small>Request follow-up to discuss your next steps.</small>
                 </span>
               </label>
 
               <label class="radio-card">
-                <input type="radio" name="responseMode" value="formal" />
+                <input type="radio" name="response_preference" value="formal report support" />
                 <!-- <span class="radio-content"> -->
                   <strong>Support with a formal report</strong>
-                  <small>Get help organizing records and understanding formal reporting pathways.</small>
+                  <small>Request help understanding formal reporting options.</small>
                 </span>
               </label>
             </div>
@@ -193,11 +215,25 @@
           <div class="form-actions-bar">
             <a href="services.html" class="btn btn-outline-light">Back</a>
             <div class="form-actions-right">
-              <button type="button" class="btn btn-soft" id="saveDraftBtn">Save draft</button>
-              <button type="submit" class="btn btn-primary" id="continueBtn">Continue →</button>
+              <button type="submit" class="btn btn-primary" id="submitReportBtn">Submit report →</button>
             </div>
           </div>
+          <p id="formSubmitStatus" class="form-submit-status" role="alert" hidden></p>
         </form>
+
+        <section
+          class="complaint-form-card form-success-screen"
+          id="complaintSuccess"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          hidden
+        >
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h2>Report submitted</h2>
+          <p>Your report was successfully submitted to Formspree for delivery to the configured recipient.</p>
+          <a href="index.html" class="btn btn-primary">Return to home</a>
+        </section>
 
         <!-- Right Column: Sidebar Cards -->
         <aside class="complaint-sidebar" aria-label="Support and privacy information">
@@ -207,10 +243,10 @@
               <h2>You are in control</h2>
             </div>
             <ul class="sidebar-checklist">
-              <li><span class="check-mark" aria-hidden="true">✓</span> Nothing is shared without your consent.</li>
-              <li><span class="check-mark" aria-hidden="true">✓</span> You can pause, edit or withdraw at any time.</li>
+              <li><span class="check-mark" aria-hidden="true">✓</span> Submitting sends this report through Formspree to the configured recipient.</li>
+              <li><span class="check-mark" aria-hidden="true">✓</span> You can submit without including an email address.</li>
               <li><span class="check-mark" aria-hidden="true">✓</span> Anonymous reports are accepted and taken seriously.</li>
-              <li><span class="check-mark" aria-hidden="true">✓</span> Our team replies within 24 hours.</li>
+              <li><span class="check-mark" aria-hidden="true">✓</span> Include an email address if you want to be contacted.</li>
             </ul>
           </div>
 
@@ -230,10 +266,10 @@
           <div class="sidebar-card">
             <div class="sidebar-card-header">
               <!-- <span class="sidebar-icon" aria-hidden="true">⚠</span> -->
-              <h2>How we protect your report</h2>
+              <h2>Before you submit</h2>
             </div>
             <p class="sidebar-muted-text">
-              Submissions are encrypted in transit and restricted to trained advocates. You receive a private reference code to check status without exposing personal identifiers.
+              Reports are sent to the Formspree recipient configured for this form. Only include details you are comfortable sharing, and do not attach passwords, financial details, or unrelated sensitive information.
             </p>
             <a href="services.html#privacy" class="sidebar-link">Privacy Charter →</a>
           </div>
@@ -252,26 +288,26 @@
         <div class="after-grid">
           <article class="after-card">
             <div class="after-icon" aria-hidden="true">📄</div>
-            <h3>We receive it, privately</h3>
-            <p>You get a reference code straight away. Only trained advocates can open your report.</p>
+            <h3>Your report is sent</h3>
+            <p>Submitting this form sends its contents to the recipient configured for the HER SUPPORT Formspree form.</p>
           </article>
 
           <article class="after-card">
             <div class="after-icon" aria-hidden="true">🕒</div>
-            <h3>A reply within 24 hours</h3>
-            <p>An advocate acknowledges your report and asks how you would like to proceed.</p>
+            <h3>Share contact details if you want a reply</h3>
+            <p>Leave the anonymous option off and provide an email address if you would like the recipient to contact you.</p>
           </article>
 
           <article class="after-card">
             <div class="after-icon" aria-hidden="true">⚑</div>
             <h3>You choose the path</h3>
-            <p>Guidance, confidential follow-up, or help with a formal report your call.</p>
+            <p>Select the type of response you prefer. Your choice is included with the report.</p>
           </article>
 
           <article class="after-card">
             <div class="after-icon" aria-hidden="true">♡</div>
             <h3>Support, whatever you decide</h3>
-            <p>Mentors and toolkits stay available, whether you act now or later.</p>
+            <p>Mentor booking and support resources remain available whether or not you choose to submit a report.</p>
           </article>
         </div>
       </div>
@@ -348,9 +384,13 @@
       navLinks?.classList.toggle('open');
     });
 
-    // Concern pill selection
+    // Keep the selected concern in the data submitted to Formspree.
     const concernPills = document.querySelectorAll('.concern-pill');
-    let selectedConcern = 'Harassment';
+    const concernTypeInput = document.getElementById('concernType');
+    const complaintForm = document.getElementById('complaintForm');
+    const submitReportBtn = document.getElementById('submitReportBtn');
+    const formSubmitStatus = document.getElementById('formSubmitStatus');
+    const complaintSuccess = document.getElementById('complaintSuccess');
     concernPills.forEach((pill) => {
       pill.addEventListener('click', () => {
         concernPills.forEach((p) => {
@@ -358,9 +398,23 @@
           p.textContent = p.dataset.concern || '';
         });
         pill.classList.add('active');
-        selectedConcern = pill.dataset.concern || '';
+        const selectedConcern = pill.dataset.concern || '';
+        if (concernTypeInput) concernTypeInput.value = selectedConcern;
         pill.textContent = `✓ ${selectedConcern}`;
       });
+    });
+
+    // Only include contact details when the user opts out of anonymous submission.
+    const anonReportSwitch = document.getElementById('anonReportSwitch');
+    const reportEmailGroup = document.getElementById('reportEmailGroup');
+    const reportEmail = document.getElementById('reportEmail');
+    anonReportSwitch?.addEventListener('change', () => {
+      const isAnonymous = anonReportSwitch.checked;
+      if (reportEmailGroup) reportEmailGroup.hidden = isAnonymous;
+      if (reportEmail) {
+        reportEmail.disabled = isAnonymous;
+        if (isAnonymous) reportEmail.value = '';
+      }
     });
 
     // Radio card active styling
@@ -385,18 +439,47 @@
       }
     });
 
-    // Draft & Continue feedback
-    const draftStatus = document.getElementById('draftStatus');
-    const saveDraftBtn = document.getElementById('saveDraftBtn');
-    const complaintForm = document.getElementById('complaintForm');
-
-    saveDraftBtn?.addEventListener('click', () => {
-      if (draftStatus) draftStatus.textContent = 'Draft saved privately';
+    // Reject evidence files larger than the limit shown beside the upload field.
+    evidenceInput?.addEventListener('change', () => {
+      const oversizedFile = Array.from(evidenceInput.files || [])
+        .some((file) => file.size > 10 * 1024 * 1024);
+      evidenceInput.setCustomValidity(
+        oversizedFile ? 'Each evidence file must be 10 MB or smaller.' : ''
+      );
     });
 
-    complaintForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (draftStatus) draftStatus.textContent = 'Ready for Step 3 review';
+    complaintForm?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!complaintForm.reportValidity()) return;
+
+      submitReportBtn.disabled = true;
+      submitReportBtn.textContent = 'Sending report...';
+      complaintForm.setAttribute('aria-busy', 'true');
+      formSubmitStatus.hidden = true;
+
+      try {
+        const response = await fetch(complaintForm.action, {
+          method: complaintForm.method,
+          body: new FormData(complaintForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) {
+          throw new Error(`Formspree returned status ${response.status}`);
+        }
+
+        complaintForm.hidden = true;
+        complaintSuccess.hidden = false;
+        complaintSuccess.focus();
+      } catch (error) {
+        console.error('Complaint submission failed:', error);
+        formSubmitStatus.textContent = 'We could not confirm that your report was sent. Please try again; your entries are still here.';
+        formSubmitStatus.hidden = false;
+        submitReportBtn.disabled = false;
+        submitReportBtn.textContent = 'Submit report →';
+      } finally {
+        complaintForm.removeAttribute('aria-busy');
+      }
     });
   </script>
 </body>

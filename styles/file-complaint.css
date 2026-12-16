@@ -150,6 +150,13 @@ a {
   flex-shrink: 0;
 }
 
+.navbar .brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 0;
+  object-fit: contain;
+}
+
 .brand-text strong {
   font-size: 0.82rem;
   letter-spacing: 0.04em;
@@ -324,6 +331,42 @@ a {
   border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--shadow-md);
+}
+
+.form-submit-status {
+  margin-top: 1rem;
+  color: #a12636;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-success-screen {
+  text-align: center;
+  padding-block: 3rem;
+}
+
+.success-mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background-color: var(--bg-tint);
+  color: var(--plum-dark);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.form-success-screen h2 {
+  margin-bottom: 0.65rem;
+  font-size: 1.5rem;
+}
+
+.form-success-screen p {
+  max-width: 32rem;
+  margin: 0 auto 1.5rem;
+  color: var(--text-secondary);
 }
 
 .form-step-header {
