@@ -25,7 +25,7 @@ HER SUPPORT is a responsive website designed to provide girls and young women wi
 3. Open `index.html` using the Live Server extension, or open the file in a browser.
 4. Use the navigation menu to visit the other pages.
 
-## Project Assets
+## Projects Assets
 
 The `assets` folder contains the images, logo and icons used throughout the website. The `her.png` image is stored in the project root folder.
 
