@@ -1,6 +1,6 @@
 # HER SUPPORT Assignment 2 Website
 
-HER SUPPORT is a responsive website designed to provide girls and young women with information about mentorship, guidance, legal support and useful resources.
+HER SUPPORT is a responsive website designed to provide girls and young women with information about mentorship, guidance, legal support and useful resources..
 
 ## Website Pages
 
